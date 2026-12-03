@@ -480,4 +480,43 @@ export const privacySections: Record<string, PolicySection[]> = {
       ],
     },
   ],
+  dump: [
+    {
+      title: 'Your data',
+      blocks: [
+        p('DUMP has no account and no sign-up. Everything you dump (text, links, photos, videos, voice memos, files, tags and reminders) is stored on your device only. It is never sent to us or to any server, and VAIIYA cannot see it.'),
+        p('DUMP has no ads, no analytics and no trackers.'),
+      ],
+    },
+    {
+      title: 'Permissions',
+      blocks: [
+        ul(
+          'Microphone: only when you record a voice memo.',
+          'Photos, videos and files: picked with the system pickers, so DUMP only receives what you choose. Photos and videos taken with the camera use the camera app of your phone.',
+          'Notifications and alarms: to show the reminders you set, at the time you choose.',
+          'Share: when you share something to DUMP from another app, DUMP only receives what you send.',
+        ),
+      ],
+    },
+    {
+      title: 'DUMP Pro and payments',
+      blocks: [
+        p('DUMP Pro is a subscription handled entirely by Google Play. Google processes your payment; DUMP and VAIIYA never see your payment details. If your subscription ends, your dumps stay on your device and stay accessible.'),
+      ],
+    },
+    {
+      title: 'Backups',
+      blocks: [
+        p('You can export a backup as a ZIP file and share it where you choose. The backup is not encrypted, so store it somewhere you trust. You can restore it in DUMP at any time.'),
+      ],
+    },
+    {
+      title: 'Deleting your data',
+      blocks: [
+        p('Because everything is stored on your device, you can remove it at any time by deleting items in the app, clearing the app’s storage or uninstalling DUMP. We hold no account data about you. Export a backup first if you want to keep your dumps.'),
+        p('For any questions or privacy inquiries, contact us at vaiiya@googlegroups.com.'),
+      ],
+    },
+  ],
 }

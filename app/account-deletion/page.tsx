@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Account Deletion',
-  description: 'How to delete your account and data in RELAYS, RELAY and FeedMe by VAIIYA.',
+  description: 'How to delete your account and data in RELAYS, RELAY, FeedMe and PEEKHOLE by VAIIYA.',
 };
 
 const MAIL = 'vaiiya@googlegroups.com';
@@ -14,8 +14,8 @@ export default function AccountDeletion() {
                 <header className="mb-16">
                     <h1 className="font-serif text-[40px] leading-[1.08] sm:text-6xl mb-6 text-ink">Account Deletion</h1>
                     <p className="text-[#5E5D59] text-sm font-medium">
-                        Applies to <span className="text-ink">RELAYS</span>, <span className="text-ink">RELAY</span> and{' '}
-                        <span className="text-ink">FeedMe</span> by VAIIYA. Last updated: <span className="text-ink">November 2026</span>
+                        Applies to <span className="text-ink">RELAYS</span>, <span className="text-ink">RELAY</span>,{' '}
+                        <span className="text-ink">FeedMe</span> and <span className="text-ink">PEEKHOLE</span> by VAIIYA. Last updated: <span className="text-ink">November 2026</span>
                     </p>
                 </header>
 

@@ -21,6 +21,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...portfolioApps.map((a) => `${titlePath(a)}/privacy-policy`),
     '/apps/feedme/child-safety',
     '/apps/relays/child-safety',
+    '/apps/peekhole/child-safety',
+    '/apps/peekhole/dating-safety',
   ]
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({

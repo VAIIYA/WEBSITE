@@ -561,7 +561,7 @@ export const portfolioApps: PortfolioApp[] = [
       h('Private by design'),
       ul('End-to-end encrypted, always', 'No phone number, no email address, no tracking, no ads, no analytics', 'Your identity is a key that only you control; an external signer app keeps even that key out of RELAY', 'Open source, so anybody can check what the app does'),
       h('RELAY Premium, €0.99 per month'),
-      p('Chatting one to one is free, and so is receiving everything, including photos and group messages. Premium adds sending photos, encrypted before they leave your phone, and creating group chats of up to 10 people, with videos, files and voice messages to come. Cancel any time in Google Play.'),
+      p('Chatting one to one is free, and so is receiving everything, including photos and group messages. Premium adds sending photos, encrypted before they leave your phone, and creating group chats of up to 10 people. Cancel any time in Google Play.'),
       h('Good to know'),
       ul('There is no password reset, because there is no account. If you lose your key and have no back-up, your chats cannot be recovered', 'RELAY is built on the open Nostr network, so it also works with other apps that use it'),
       p('Questions or feedback? Contact vaiiya@googlegroups.com.'),

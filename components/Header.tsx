@@ -13,6 +13,7 @@ const primaryLinks = [
 ]
 
 const secondaryLinks = [
+  { href: '/shop', name: 'Shop' },
   { href: '/portfolio', name: 'Portfolio' },
 ]
 

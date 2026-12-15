@@ -1,38 +1,19 @@
 'use client'
 
 import { useMemo, useState } from 'react'
-import type { ShopProduct } from '@/lib/gelato'
-
-const filters = ['All', 'iPhone', 'Samsung'] as const
+import type { ShopProduct } from '@/lib/printify'
 
 export default function ShopGrid({ products }: { products: ShopProduct[] }) {
-  const [device, setDevice] = useState<(typeof filters)[number]>('All')
   const [query, setQuery] = useState('')
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return products.filter(
-      (p) => (device === 'All' || p.device === device) && (!q || p.title.toLowerCase().includes(q))
-    )
-  }, [products, device, query])
+    return products.filter((p) => !q || p.title.toLowerCase().includes(q))
+  }, [products, query])
 
   return (
     <>
-      <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex gap-2" role="group" aria-label="Filter by device">
-          {filters.map((f) => (
-            <button
-              key={f}
-              onClick={() => setDevice(f)}
-              aria-pressed={device === f}
-              className={`rounded-md px-3 py-1.5 text-[13px] transition-colors ${
-                device === f ? 'bg-ink text-ivory' : 'bg-[#F0EEE6] text-[#3D3D3A] hover:bg-[#E8E6DC]'
-              }`}
-            >
-              {f}
-            </button>
-          ))}
-        </div>
+      <div className="mb-8 flex sm:justify-end">
         <input
           type="search"
           value={query}
@@ -48,7 +29,13 @@ export default function ShopGrid({ products }: { products: ShopProduct[] }) {
       ) : (
         <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
           {visible.map((p) => (
-            <article key={p.id} className="group flex flex-col rounded-2xl bg-[#F0EEE6] p-2.5">
+            <a
+              key={p.id}
+              href={p.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex flex-col rounded-2xl bg-[#F0EEE6] p-2.5 transition-colors hover:bg-[#E8E6DC]"
+            >
               <div className="relative aspect-square overflow-hidden rounded-xl bg-[#E8E6DC]">
                 {p.image && (
                   // eslint-disable-next-line @next/next/no-img-element
@@ -62,12 +49,9 @@ export default function ShopGrid({ products }: { products: ShopProduct[] }) {
               </div>
               <div className="flex flex-1 flex-col gap-2 p-2 pt-3">
                 <h2 className="text-sm font-medium leading-snug text-ink">{p.title}</h2>
-                <div className="mt-auto flex flex-wrap gap-1.5 text-xs text-[#5E5D59]">
-                  {p.style && <span className="rounded border border-[#D1CFC5] px-1.5 py-0.5">{p.style}</span>}
-                  <span className="rounded border border-[#D1CFC5] px-1.5 py-0.5">{p.variantCount} models</span>
-                </div>
+                {p.price && <p className="mt-auto text-sm text-[#5E5D59]">{p.price}</p>}
               </div>
-            </article>
+            </a>
           ))}
         </div>
       )}

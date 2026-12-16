@@ -4,6 +4,7 @@ import { getPodcast } from '@/lib/podcast'
 import { portfolioApps, PLAY_PROFILE_URL } from '@/lib/portfolio'
 import TitleCard from '@/components/TitleCard'
 import Wordmark from '@/components/Wordmark'
+import LatestProducts from '@/components/LatestProducts'
 
 const PLAY_PROFILE = PLAY_PROFILE_URL
 
@@ -101,6 +102,8 @@ export default async function Home() {
           ))}
         </div>
       </section>
+
+      <LatestProducts />
 
       {/* Statement */}
       <section className="border-y border-[#E8E6DC]">

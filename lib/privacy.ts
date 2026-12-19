@@ -404,17 +404,17 @@ export const privacySections: Record<string, PolicySection[]> = {
       ],
     },
     {
-      title: 'Photos',
+      title: 'Photos, videos and voice messages',
       blocks: [
-        p('A photo you send is encrypted on your phone with a one-time key and uploaded to a media server. The server stores an encrypted file it cannot open; the key travels inside the encrypted message. A profile picture is uploaded unencrypted and is public. Loading other people’s pictures is off by default; when you turn it on, the host of a picture can see your IP address. Photos in a message request are only downloaded after you accept the chat. On iPhone, a photo is added to your photo library only when you tap Save, and iOS then asks permission to add photos only.'),
+        p('A photo you send is encrypted on your phone with a one-time key and uploaded to a media server. The server stores an encrypted file it cannot open; the key travels inside the encrypted message. Videos, and voice messages on Android, work the same way: a voice message is recorded on your phone only after you tap the microphone, encrypted there and uploaded as a file the server cannot open. The temporary recording is deleted once it is sent or cancelled. A profile picture is uploaded unencrypted and is public. Loading other people’s pictures is off by default; when you turn it on, the host of a picture can see your IP address. Photos in a message request are only downloaded after you accept the chat. On iPhone, a photo is added to your photo library only when you tap Save, and iOS then asks permission to add photos only.'),
         p('Every relay and media server you connect to sees your IP address, as with any internet service. A VPN hides it.'),
       ],
     },
     {
       title: 'Permissions',
       blocks: [
-        ul('Camera: only to scan a contact’s QR code. Images are not stored or sent (Android and iPhone)', 'Face ID (iPhone): only to lock the app. The app never receives your face data', 'Notifications: to tell you about new messages. You choose how much a notification shows', 'Foreground service and start at boot (Android only): to keep a connection to your relays so that messages arrive while the app is closed. A permanent notification shows while this runs, and you can switch it off in the settings. The iPhone app has no notifications and no background connection yet', 'Internet and network state: to reach the relays'),
-        p('RELAY does not read your contacts, your location, your microphone or your photo library. You pick a picture yourself when you want to send one.'),
+        ul('Camera: only to scan a contact’s QR code. Images are not stored or sent (Android and iPhone)', 'Face ID (iPhone): only to lock the app. The app never receives your face data', 'Microphone (Android only): only while you record a voice message, after you tap the microphone button and allow it. Nothing is recorded in the background', 'Notifications: to tell you about new messages. You choose how much a notification shows', 'Foreground service and start at boot (Android only): to keep a connection to your relays so that messages arrive while the app is closed. A permanent notification shows while this runs, and you can switch it off in the settings. The iPhone app has no notifications and no background connection yet', 'Internet and network state: to reach the relays'),
+        p('RELAY does not read your contacts, your location or your photo library. You pick a photo or video yourself when you want to send one.'),
       ],
     },
     {
@@ -427,7 +427,7 @@ export const privacySections: Record<string, PolicySection[]> = {
     {
       title: 'How deletion works',
       blocks: [
-        p('Your chats, contacts, settings and downloaded photos are stored on your phone only. Signing out in the app removes them from the phone (on iPhone, downloaded photos are also kept out of iCloud and computer back-ups), and a back-up you made yourself is an encrypted file that you keep or delete. Messages that others have already received, and anything published to relays, cannot be recalled by us. You can delete a message for everyone, which sends a request that other apps may or may not follow.'),
+        p('Your chats, contacts, settings and downloaded photos, videos and voice messages are stored on your phone only. Signing out in the app removes them from the phone (on iPhone, downloaded photos are also kept out of iCloud and computer back-ups), and a back-up you made yourself is an encrypted file that you keep or delete. Messages that others have already received, and anything published to relays, cannot be recalled by us. You can delete a message for everyone, which sends a request that other apps may or may not follow.'),
       ],
     },
     {

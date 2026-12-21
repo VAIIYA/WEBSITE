@@ -1,8 +1,10 @@
 import Link from 'next/link'
+import { getDictionary } from '@/lib/i18n/server'
 import { getShopProducts, type ShopProduct } from '@/lib/printify'
 
 /** The newest shop products for the home page. Renders nothing when the store can't be read. */
 export default async function LatestProducts() {
+  const t = getDictionary().home
   let products: ShopProduct[] = []
   try {
     // Printify product ids are incremental, so the highest ids are the most recently added.
@@ -15,9 +17,9 @@ export default async function LatestProducts() {
   return (
     <section className="mx-auto max-w-site px-4 pb-20 sm:px-6 lg:px-10 lg:pb-28">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-        <h2 className="font-serif text-4xl leading-tight sm:text-5xl">New in the shop</h2>
+        <h2 className="font-serif text-4xl leading-tight sm:text-5xl">{t.newInShop}</h2>
         <Link href="/shop" className="link-arrow">
-          View the shop &rarr;
+          {t.viewShop} &rarr;
         </Link>
       </div>
 

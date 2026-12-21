@@ -1,21 +1,22 @@
 import type { Metadata } from 'next'
+import { getDictionary } from '@/lib/i18n/server'
 import PageHero from '@/components/PageHero'
 import IndestructibleSocialsSection from '@/components/IndestructibleSocialsSection'
 
-export const metadata: Metadata = {
-  title: 'Contact',
-  description: 'Reach the VAIIYA studio directly or follow along on our official channels — X, YouTube, TikTok and GitHub.',
+export function generateMetadata(): Metadata {
+  return getDictionary().meta.contact
 }
 
 export default function ContactPage() {
+  const t = getDictionary().contact
   return (
     <main className="bg-ivory text-ink">
       <PageHero
-        eyebrow="Contact"
-        title="Let’s talk."
-        description="Whether you have an app, game or website in mind — or just want to follow our updates — here’s where to find us."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
       />
-      <IndestructibleSocialsSection />
+      <IndestructibleSocialsSection t={t} />
     </main>
   )
 }

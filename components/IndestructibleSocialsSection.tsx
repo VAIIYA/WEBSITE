@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react'
 import { socialLinks } from '@/lib/socialLinks'
+import type { Dictionary } from '@/lib/i18n/dictionaries'
 
 const EMAIL = 'vaiiya@googlegroups.com'
 
-export default function IndestructibleSocialsSection() {
+export default function IndestructibleSocialsSection({ t }: { t: Dictionary['contact'] }) {
   const [copiedEmail, setCopiedEmail] = useState(false)
 
   const handleCopyEmail = async () => {
@@ -23,18 +24,18 @@ export default function IndestructibleSocialsSection() {
     <section id="socials" className="mx-auto max-w-site px-4 pb-24 sm:px-6 lg:px-10 lg:pb-32">
       <div className="mb-4 flex flex-col gap-4 rounded-2xl bg-ink p-7 text-ivory sm:flex-row sm:items-center sm:justify-between sm:p-9">
         <div>
-          <p className="text-sm text-[#B0AEA5]">Email</p>
+          <p className="text-sm text-[#B0AEA5]">{t.email}</p>
           <a href={`mailto:${EMAIL}`} className="font-serif text-3xl sm:text-4xl">{EMAIL}</a>
         </div>
         <div className="flex flex-col gap-3 sm:flex-row">
           <a href={`mailto:${EMAIL}`} className="btn bg-ivory text-ink hover:bg-[#E8E6DC]">
-            Send email
+            {t.sendEmail}
           </a>
           <button
             onClick={handleCopyEmail}
             className="btn border border-[#5E5D59] text-ivory hover:bg-[#262624]"
           >
-            {copiedEmail ? 'Copied' : 'Copy address'}
+            {copiedEmail ? t.copied : t.copyAddress}
           </button>
         </div>
       </div>

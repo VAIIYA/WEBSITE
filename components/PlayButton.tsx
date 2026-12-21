@@ -1,3 +1,5 @@
+import { getDictionary } from '@/lib/i18n/server'
+
 type PlayButtonProps = {
   href: string
   size?: 'md' | 'lg'
@@ -12,7 +14,8 @@ const playIcon = (
 )
 
 /** "Get it on Google Play" button linking to a Play Store listing. */
-export default function PlayButton({ href, size = 'md', tone = 'dark', label = 'Get it on' }: PlayButtonProps) {
+export default function PlayButton({ href, size = 'md', tone = 'dark', label }: PlayButtonProps) {
+  label = label ?? getDictionary().common.getItOn
   const colors =
     tone === 'dark'
       ? 'bg-ink text-ivory hover:bg-[#3D3D3A]'

@@ -4,23 +4,25 @@ import PageHero from '@/components/PageHero'
 import PlayButton from '@/components/PlayButton'
 import TitleCard from '@/components/TitleCard'
 import { PLAY_PROFILE_URL } from '@/lib/portfolio'
+import { getDictionary } from '@/lib/i18n/server'
 
-export const metadata: Metadata = {
-  title: 'Android Games on Google Play',
-  description: 'Fast, playful Android games — Hexmoji, Flapmoji, Emoji Blocks and Matchmoji, all on Google Play.',
+export function generateMetadata(): Metadata {
+  return getDictionary().meta.games
 }
 
 export default function GamesPage() {
+  const dict = getDictionary()
+  const t = dict.games
   const games = portfolioApps.filter((app) => app.category === 'game')
 
   return (
     <main className="bg-ivory text-ink">
       <PageHero
-        eyebrow="Games"
-        title="Android games, built to last."
-        description="Arcade and puzzle games tuned for touch. Open a game to read more, or go straight to Google Play."
+        eyebrow={t.eyebrow}
+        title={t.title}
+        description={t.description}
       >
-        <PlayButton href={PLAY_PROFILE_URL} size="lg" label="All games on" />
+        <PlayButton href={PLAY_PROFILE_URL} size="lg" label={dict.common.allGamesOn} />
       </PageHero>
 
       <section className="mx-auto max-w-site px-4 pb-24 sm:px-6 lg:px-10 lg:pb-32">

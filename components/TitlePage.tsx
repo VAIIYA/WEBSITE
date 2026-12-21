@@ -4,29 +4,35 @@ import PageHero from '@/components/PageHero'
 import PlayButton from '@/components/PlayButton'
 import DescriptionBlocks from '@/components/DescriptionBlocks'
 import TitleBanner from '@/components/TitleBanner'
+import { getDictionary, getLocale } from '@/lib/i18n/server'
+import { localizeApp } from '@/lib/i18n/apps'
 
 
 /** Detail page for one game or app. */
-export default function TitlePage({ app }: { app: PortfolioApp }) {
+export default function TitlePage({ app: source }: { app: PortfolioApp }) {
+  const locale = getLocale()
+  const dict = getDictionary()
+  const t = dict.detail
+  const app = localizeApp(source, locale)
   const isGame = app.category === 'game'
   const live = app.status === 'live' && Boolean(app.playStoreUrl)
-  const others = portfolioApps.filter((a) => a.id !== app.id)
+  const others = portfolioApps.filter((a) => a.id !== app.id).map((a) => localizeApp(a, locale))
   const listPath = isGame ? '/games' : '/apps'
 
   const glance: { label: string; value: string }[] = [
-    { label: 'Type', value: isGame ? 'Game' : 'App' },
-    { label: 'Platform', value: 'Android · Google Play' },
-    { label: 'Status', value: live ? 'Available now' : 'In development' },
+    { label: t.type, value: isGame ? t.game : t.app },
+    { label: t.platform, value: t.android },
+    { label: t.status, value: live ? t.available : t.inDev },
   ]
-  if (app.facts?.category) glance.push({ label: 'Category', value: app.facts.category })
-  if (app.facts?.rating) glance.push({ label: 'Rating', value: app.facts.rating })
-  if (app.facts?.ads !== undefined) glance.push({ label: 'Ads', value: app.facts.ads ? 'Contains ads' : 'No ads' })
-  if (app.tech?.length) glance.push({ label: 'Built with', value: app.tech.join(', ') })
+  if (app.facts?.category) glance.push({ label: t.category, value: t.categories[app.facts.category] ?? app.facts.category })
+  if (app.facts?.rating) glance.push({ label: t.rating, value: app.facts.rating })
+  if (app.facts?.ads !== undefined) glance.push({ label: t.ads, value: app.facts.ads ? t.hasAds : t.noAds })
+  if (app.tech?.length) glance.push({ label: t.builtWith, value: app.tech.join(', ') })
 
   return (
     <main className="bg-ivory text-ink">
       <PageHero
-        eyebrow={`${isGame ? 'Game' : 'App'} · Android`}
+        eyebrow={`${isGame ? t.game : t.app} · ${t.eyebrowSuffix}`}
         title={displayName(app.name)}
         description={app.summary}
         media={<TitleBanner app={app} />}
@@ -35,11 +41,11 @@ export default function TitlePage({ app }: { app: PortfolioApp }) {
           <PlayButton href={app.playStoreUrl} size="lg" />
         ) : (
           <span className="inline-flex items-center rounded-xl border border-[#D1CFC5] px-5 py-3.5 text-[0.95rem] text-[#5E5D59]">
-            Coming soon to Google Play
+            {t.comingSoonPlay}
           </span>
         )}
         <Link href={listPath} className="btn btn-light !py-3.5">
-          &larr; All {isGame ? 'games' : 'apps'}
+          &larr; {isGame ? t.allGames : t.allApps}
         </Link>
       </PageHero>
 
@@ -47,7 +53,7 @@ export default function TitlePage({ app }: { app: PortfolioApp }) {
         <div className="mx-auto grid max-w-site grid-cols-1 gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-28">
           <aside className="lg:col-span-4">
             <div className="lg:sticky lg:top-24">
-              <p className="eyebrow mb-4">At a glance</p>
+              <p className="eyebrow mb-4">{t.atAGlance}</p>
               <dl className="border-t border-[#D1CFC5] text-[15px]">
                 {glance.map((g) => (
                   <div key={g.label} className="grid grid-cols-3 gap-4 border-b border-[#D1CFC5] py-3">
@@ -62,7 +68,7 @@ export default function TitlePage({ app }: { app: PortfolioApp }) {
                 </div>
               )}
               <Link href={`${titlePath(app)}/privacy-policy`} className="link-arrow mt-6">
-                Privacy policy <span aria-hidden="true">&rarr;</span>
+                {t.privacy} <span aria-hidden="true">&rarr;</span>
               </Link>
               {app.links?.map((l) => (
                 <Link key={l.href} href={l.href} className="link-arrow mt-3">
@@ -74,7 +80,7 @@ export default function TitlePage({ app }: { app: PortfolioApp }) {
 
           <div className="lg:col-span-8">
             <h2 className="mb-8 font-serif text-4xl leading-tight sm:text-5xl">
-              About {isGame ? 'this game' : 'this app'}
+              {isGame ? t.aboutGame : t.aboutApp}
             </h2>
             <DescriptionBlocks blocks={app.about} />
           </div>
@@ -83,7 +89,7 @@ export default function TitlePage({ app }: { app: PortfolioApp }) {
 
       {app.screenshots && app.screenshots.length > 0 && (
         <section className="mx-auto max-w-site px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
-          <h2 className="mb-10 font-serif text-4xl leading-tight sm:text-5xl">Screenshots</h2>
+          <h2 className="mb-10 font-serif text-4xl leading-tight sm:text-5xl">{t.screenshots}</h2>
           <div className={`grid gap-4 ${app.landscapeScreenshots ? 'grid-cols-1 sm:grid-cols-2' : 'grid-cols-2 sm:grid-cols-4'}`}>
             {app.screenshots.map((shot) => (
               <div
@@ -101,8 +107,8 @@ export default function TitlePage({ app }: { app: PortfolioApp }) {
       {live && app.playStoreUrl && (
         <section className="bg-ink text-ivory">
           <div className="mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 lg:py-28">
-            <h2 className="font-serif text-4xl leading-tight sm:text-5xl">Download {displayName(app.name)}</h2>
-            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#B0AEA5]">Available now on Google Play.</p>
+            <h2 className="font-serif text-4xl leading-tight sm:text-5xl">{t.download.replace('{name}', displayName(app.name))}</h2>
+            <p className="mx-auto mt-5 max-w-xl text-lg leading-relaxed text-[#B0AEA5]">{t.availableOnPlay}</p>
             <div className="mt-8 flex justify-center">
               <PlayButton href={app.playStoreUrl} size="lg" tone="light" />
             </div>
@@ -111,7 +117,7 @@ export default function TitlePage({ app }: { app: PortfolioApp }) {
       )}
 
       <section className="mx-auto max-w-site px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
-        <h2 className="mb-10 font-serif text-4xl leading-tight sm:text-5xl">More from VAIIYA</h2>
+        <h2 className="mb-10 font-serif text-4xl leading-tight sm:text-5xl">{t.more}</h2>
         <ul className="border-t border-[#D1CFC5]">
           {others.map((o) => (
             <li key={o.id} className="border-b border-[#D1CFC5]">

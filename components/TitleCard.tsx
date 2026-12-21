@@ -1,11 +1,13 @@
 import Link from 'next/link'
 import { titlePath, type PortfolioApp } from '@/lib/portfolio'
 import PlayButton from '@/components/PlayButton'
-import { getDictionary } from '@/lib/i18n/server'
+import { getDictionary, getLocale } from '@/lib/i18n/server'
+import { localizeApp } from '@/lib/i18n/apps'
 
 /** Card for a game or app: links to its detail page, with a Google Play button when it is live. */
-export default function TitleCard({ app }: { app: PortfolioApp }) {
+export default function TitleCard({ app: source }: { app: PortfolioApp }) {
   const t = getDictionary().common
+  const app = localizeApp(source, getLocale())
   const href = titlePath(app)
   const live = app.status === 'live' && Boolean(app.playStoreUrl)
 

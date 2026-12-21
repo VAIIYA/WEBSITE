@@ -177,6 +177,7 @@ export const portfolioApps: PortfolioApp[] = [
       p('Can you unlock every emoji and become the ultimate Emoji Blocks master?'),
     ],
     image: '/games/emoji-blocks/icon.png',
+    featureImage: '/games/emoji-blocks/feature.jpg',
     gradient: 'from-pink-400 to-rose-500',
     screenshots: [
       { src: '/games/emoji-blocks/shot-1.jpg', alt: 'Emoji Blocks screenshot 1' },
@@ -305,6 +306,7 @@ export const portfolioApps: PortfolioApp[] = [
       p('How deep can you fall?'),
     ],
     image: '/games/falling-marbles/icon.png',
+    featureImage: '/games/falling-marbles/feature.png',
     gradient: 'from-pink-300 to-sky-400',
     screenshots: [
       { src: '/games/falling-marbles/shot-1.jpg', alt: 'Falling Marbles screenshot 1' },
@@ -400,6 +402,7 @@ export const portfolioApps: PortfolioApp[] = [
       p('Perfect for voice notes, meeting notes, lectures, interviews, and sudden inspiration.'),
     ],
     image: '/apps/tapedeck/icon.png',
+    featureImage: '/apps/tapedeck/feature.png',
     gradient: 'from-amber-400 to-orange-600',
     screenshots: [
       { src: '/apps/tapedeck/shot-1.jpg', alt: 'TAPEDECK screenshot 1' },

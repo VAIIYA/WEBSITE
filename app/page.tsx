@@ -5,32 +5,16 @@ import { portfolioApps, PLAY_PROFILE_URL } from '@/lib/portfolio'
 import TitleCard from '@/components/TitleCard'
 import Wordmark from '@/components/Wordmark'
 import LatestProducts from '@/components/LatestProducts'
+import { getDictionary } from '@/lib/i18n/server'
 
 const PLAY_PROFILE = PLAY_PROFILE_URL
 
 const titles = portfolioApps.filter((a) => a.status === 'live')
 
-const offerings = [
-  {
-    title: 'Games',
-    description: 'Arcade and puzzle games built with Unity, tuned for smooth, responsive touch play.',
-    href: '/games',
-  },
-  {
-    title: 'Apps',
-    description: 'Focused utility apps with a clear design and nothing you don’t need.',
-    href: '/apps',
-  },
-  {
-    title: 'Websites',
-    description: 'Fast, considered websites and PWAs built with Next.js, deployed on Vercel.',
-    href: '/websites',
-  },
-]
-
-export const revalidate = 3600
+const offeringHrefs = ['/games', '/apps', '/websites']
 
 export default async function Home() {
+  const t = getDictionary().home
   const podcast = await getPodcast()
 
   return (
@@ -39,19 +23,18 @@ export default async function Home() {
       <section className="mx-auto max-w-site px-4 pb-12 pt-16 sm:px-6 sm:pt-24 lg:px-10 lg:pb-16 lg:pt-32">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
           <h1 className="rise-in font-serif text-[44px] leading-[1.04] sm:text-6xl lg:col-span-8 lg:text-[84px]">
-            Android games and apps, made with care.
+            {t.heroTitle}
           </h1>
           <div className="rise-in rise-in-2 space-y-6 lg:col-span-4 lg:pb-3">
             <p className="text-lg leading-relaxed text-[#3D3D3A]">
-              VAIIYA is an independent studio making games and apps — live on Google Play, crafted by people,
-              accelerated by AI.
+              {t.heroText}
             </p>
             <div className="flex flex-wrap gap-3">
               <a href={PLAY_PROFILE} target="_blank" rel="noopener noreferrer" className="btn btn-dark">
-                Find us on Google Play &rarr;
+                {t.findUs} &rarr;
               </a>
               <Link href="/portfolio" className="btn btn-light">
-                See all titles
+                {t.seeAll}
               </Link>
             </div>
           </div>
@@ -77,7 +60,7 @@ export default async function Home() {
           </svg>
           <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-5 text-ivory sm:p-8">
             <Wordmark className="text-xl opacity-90 sm:text-2xl" />
-            <span className="hidden text-sm text-ivory/70 sm:block">Live on Google Play</span>
+            <span className="hidden text-sm text-ivory/70 sm:block">{t.liveOnPlay}</span>
           </div>
         </div>
       </section>
@@ -85,13 +68,13 @@ export default async function Home() {
       {/* Titles */}
       <section className="mx-auto max-w-site px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
         <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-end">
-          <h2 className="font-serif text-4xl leading-tight sm:text-5xl lg:col-span-7">Live on Google Play</h2>
+          <h2 className="font-serif text-4xl leading-tight sm:text-5xl lg:col-span-7">{t.liveOnPlay}</h2>
           <div className="space-y-4 lg:col-span-5">
             <p className="text-lg leading-relaxed text-[#3D3D3A]">
-              Every title is free to try. Tap one to see what it does and how it’s built.
+              {t.titlesText}
             </p>
             <a href={PLAY_PROFILE} target="_blank" rel="noopener noreferrer" className="link-arrow">
-              Our Google Play profile &rarr;
+              {t.playProfile} &rarr;
             </a>
           </div>
         </div>
@@ -108,14 +91,13 @@ export default async function Home() {
       {/* Statement */}
       <section className="border-y border-[#E8E6DC]">
         <div className="mx-auto grid max-w-site grid-cols-1 gap-8 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-28">
-          <p className="eyebrow lg:col-span-3">Our approach</p>
+          <p className="eyebrow lg:col-span-3">{t.approach}</p>
           <div className="space-y-8 lg:col-span-9">
             <p className="font-serif text-3xl leading-[1.2] sm:text-[44px]">
-              We are a small studio that pairs human craft with AI agents like Claude Code. That lets us ship
-              faster — without cutting the corners that make software feel good to use.
+              {t.approachText}
             </p>
             <Link href="/about" className="link-arrow">
-              More about VAIIYA <span aria-hidden="true">&rarr;</span>
+              {t.moreAbout} <span aria-hidden="true">&rarr;</span>
             </Link>
           </div>
         </div>
@@ -124,17 +106,17 @@ export default async function Home() {
       {/* What we make */}
       <section className="mx-auto max-w-site px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
         <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
-          <h2 className="font-serif text-4xl leading-tight sm:text-5xl lg:col-span-7">What we make</h2>
+          <h2 className="font-serif text-4xl leading-tight sm:text-5xl lg:col-span-7">{t.whatWeMake}</h2>
           <p className="text-lg leading-relaxed text-[#3D3D3A] lg:col-span-5">
-            Our focus is Android games and apps, plus websites for clients.
+            {t.whatWeMakeText}
           </p>
         </div>
 
         <ul className="border-t border-[#D1CFC5]">
-          {offerings.map((d, i) => (
+          {t.offerings.map((d, i) => (
             <li key={d.title} className="border-b border-[#D1CFC5]">
               <Link
-                href={d.href}
+                href={offeringHrefs[i]}
                 className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-4 py-7 sm:grid-cols-[4rem_14rem_1fr_auto] sm:py-9"
               >
                 <span className="font-mono text-xs text-[#87867F]">0{i + 1}</span>
@@ -158,14 +140,13 @@ export default async function Home() {
       <section className="bg-[#F0EEE6]">
         <div className="mx-auto grid max-w-site grid-cols-1 gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:items-center lg:px-10 lg:py-28">
           <div className="space-y-6 lg:col-span-4">
-            <p className="eyebrow">The VAIIYA Podcast</p>
-            <h2 className="font-serif text-4xl leading-tight sm:text-5xl">The future of AI &amp; robotics</h2>
+            <p className="eyebrow">{t.podcastEyebrow}</p>
+            <h2 className="font-serif text-4xl leading-tight sm:text-5xl">{t.podcastTitle}</h2>
             <p className="text-lg leading-relaxed text-[#3D3D3A]">
-              Groundbreaking technology and the people shaping it — explained simply. Listen right here or in
-              any podcast app.
+              {t.podcastText}
             </p>
             <Link href="/podcast" className="btn btn-dark">
-              All episodes
+              {t.allEpisodes}
             </Link>
           </div>
           <div className="lg:col-span-8">
@@ -176,13 +157,13 @@ export default async function Home() {
 
       {/* Closing CTA */}
       <section className="mx-auto max-w-site px-4 py-24 text-center sm:px-6 lg:px-10 lg:py-32">
-        <h2 className="mx-auto max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">Have something worth building?</h2>
+        <h2 className="mx-auto max-w-3xl font-serif text-4xl leading-tight sm:text-6xl">{t.ctaTitle}</h2>
         <p className="mx-auto mt-6 max-w-xl text-lg leading-relaxed text-[#3D3D3A]">
-          Tell us about your app, game or website idea.
+          {t.ctaText}
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link href="/contact" className="btn btn-dark">
-            Start a conversation
+            {t.ctaButton}
           </Link>
           <a
             href={PLAY_PROFILE}
@@ -190,7 +171,7 @@ export default async function Home() {
             rel="noopener noreferrer"
             className="btn btn-light"
           >
-            Our apps on Google Play
+            {t.ctaPlay}
           </a>
         </div>
       </section>

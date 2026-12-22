@@ -2,16 +2,14 @@ import type { Metadata } from 'next'
 import { getPodcast, PODCAST_LINKS } from '@/lib/podcast'
 import PageHero from '@/components/PageHero'
 import PodcastPlayer from '@/components/PodcastPlayer'
+import { getDictionary } from '@/lib/i18n/server'
 
-export const metadata: Metadata = {
-  title: 'Podcast',
-  description:
-    'The VAIIYA podcast — the future of AI and robotics, explained simply. Listen here or wherever you get your podcasts.',
+export function generateMetadata(): Metadata {
+  return getDictionary().meta.podcast
 }
 
-export const revalidate = 3600
-
 export default async function PodcastPage() {
+  const t = getDictionary().podcast
   const data = await getPodcast()
   const show = data?.show
   const episodes = data?.episodes ?? []
@@ -19,7 +17,7 @@ export default async function PodcastPage() {
   return (
     <main className="bg-ivory text-ink">
       <PageHero
-        eyebrow="The VAIIYA Podcast"
+        eyebrow={t.eyebrow}
         title={show?.title ?? 'VAIIYA'}
         description={show?.description}
       />
@@ -27,8 +25,8 @@ export default async function PodcastPage() {
       <section className="bg-[#F0EEE6]">
         <div className="mx-auto grid max-w-site grid-cols-1 gap-10 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-10 lg:py-28">
           <div className="lg:col-span-4">
-            <h2 className="font-serif text-3xl sm:text-4xl">Listen to episodes</h2>
-            <p className="mt-4 text-lg leading-relaxed text-[#3D3D3A]">Press play, or pick any episode from the list.</p>
+            <h2 className="font-serif text-3xl sm:text-4xl">{t.listen}</h2>
+            <p className="mt-4 text-lg leading-relaxed text-[#3D3D3A]">{t.listenText}</p>
           </div>
           <div className="lg:col-span-8">
             <PodcastPlayer episodes={episodes} cover={show?.image} />
@@ -37,8 +35,8 @@ export default async function PodcastPage() {
       </section>
 
       <section className="mx-auto max-w-site px-4 py-20 sm:px-6 lg:px-10 lg:py-28">
-        <h2 className="mb-2 font-serif text-3xl sm:text-4xl">Follow the show anywhere</h2>
-        <p className="mb-10 text-[#5E5D59]">Same feed, your app of choice.</p>
+        <h2 className="mb-2 font-serif text-3xl sm:text-4xl">{t.follow}</h2>
+        <p className="mb-10 text-[#5E5D59]">{t.followText}</p>
         <ul className="grid grid-cols-1 border-t border-[#D1CFC5] sm:grid-cols-2 sm:gap-x-10 lg:grid-cols-3">
           {PODCAST_LINKS.map((link) => (
             <li key={link.name} className="border-b border-[#D1CFC5]">

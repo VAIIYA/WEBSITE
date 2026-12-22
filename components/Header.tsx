@@ -4,30 +4,37 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import Wordmark from '@/components/Wordmark'
+import LanguageSwitcher from '@/components/LanguageSwitcher'
+import type { Locale } from '@/lib/i18n/config'
+import type { Dictionary } from '@/lib/i18n/dictionaries'
 
-const primaryLinks = [
-  { href: '/apps', name: 'Apps' },
-  { href: '/games', name: 'Games' },
-  { href: '/websites', name: 'Web' },
-  { href: '/podcast', name: 'Podcast' },
-]
+type NavDict = Dictionary['nav']
 
-const secondaryLinks = [
-  { href: '/shop', name: 'Shop' },
-  { href: '/portfolio', name: 'Portfolio' },
-]
-
-const mobileLinks = [
-  { href: '/', name: 'Home' },
-  ...primaryLinks,
-  ...secondaryLinks,
-  { href: '/about', name: 'About' },
-]
+function buildLinks(t: NavDict) {
+  const primaryLinks = [
+    { href: '/apps', name: t.apps },
+    { href: '/games', name: t.games },
+    { href: '/websites', name: t.web },
+    { href: '/podcast', name: t.podcast },
+  ]
+  const secondaryLinks = [
+    { href: '/shop', name: t.shop },
+    { href: '/portfolio', name: t.portfolio },
+  ]
+  const mobileLinks = [
+    { href: '/', name: t.home },
+    ...primaryLinks,
+    ...secondaryLinks,
+    { href: '/about', name: t.about },
+  ]
+  return { primaryLinks, secondaryLinks, mobileLinks }
+}
 
 const pill =
   'inline-flex items-center rounded-md px-2.5 py-1 text-[13px] text-[#3D3D3A] transition-colors hover:bg-[#E8E6DC] hover:text-ink'
 
-export default function Header() {
+export default function Header({ locale, t }: { locale: Locale; t: NavDict }) {
+  const { primaryLinks, secondaryLinks, mobileLinks } = buildLinks(t)
   const pathname = usePathname()
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMenuOpen, setIsMenuOpen] = useState(false)
@@ -65,7 +72,7 @@ export default function Header() {
         <div className="lg:hidden" />
 
         {/* Center: wordmark */}
-        <Link href="/" aria-label="VAIIYA home" className="justify-self-center text-ink">
+        <Link href="/" aria-label={t.homeLabel} className="justify-self-center text-ink">
           <Wordmark className="text-[19px] sm:text-[21px]" />
         </Link>
 
@@ -86,13 +93,14 @@ export default function Header() {
             href="/contact"
             className="ml-1 hidden items-center rounded-md bg-ink px-3 py-1 text-[13px] text-ivory transition-colors hover:bg-[#3D3D3A] sm:inline-flex"
           >
-            Contact
+            {t.contact}
           </Link>
+          <LanguageSwitcher locale={locale} label={t.language} className="ml-1 hidden sm:inline-block" />
 
           <button
             onClick={() => setIsMenuOpen(!isMenuOpen)}
             className="ml-1 inline-flex h-8 w-8 items-center justify-center rounded-md bg-[#F0EEE6] text-ink transition-colors hover:bg-[#E8E6DC] lg:hidden"
-            aria-label={isMenuOpen ? 'Close menu' : 'Open menu'}
+            aria-label={isMenuOpen ? t.closeMenu : t.openMenu}
             aria-expanded={isMenuOpen}
           >
             <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={1.75}>
@@ -123,8 +131,9 @@ export default function Header() {
             ))}
           </ul>
           <Link href="/contact" className="btn btn-dark mt-6 w-full">
-            Contact the studio
+            {t.contactStudio}
           </Link>
+          <LanguageSwitcher locale={locale} label={t.language} className="mt-4 w-full py-2.5 text-sm sm:hidden" />
         </div>
       )}
     </header>

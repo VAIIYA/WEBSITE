@@ -342,6 +342,73 @@ export const privacySections: Record<string, PolicySection[]> = {
       ],
     },
   ],
+  peekhole: [
+    {
+      title: 'What PEEKHOLE is',
+      blocks: [
+        p('PEEKHOLE is a dating app for adults aged 18 and over. It is built on decentralized communication (Nostr): your profile and photos travel across an open network of independent servers and media hosts. We build and maintain the app; we do not operate that network, and we do not host your photos or messages on our own servers.'),
+        p('Your profile photos, name, age, city, job and what you are looking for are public to anyone who uses the network. Content published to the network cannot be changed or deleted by us once it has been broadcast. Only publish what you are happy to share.'),
+      ],
+    },
+    {
+      title: 'Your account and identity',
+      blocks: [
+        p('PEEKHOLE does not use an email-and-password account. Your account is a private key that only you hold, stored on your device. Back up your key in Settings: if you lose it, nobody can recover your account.'),
+      ],
+    },
+    {
+      title: 'Likes and matches are private',
+      blocks: [
+        p('When you like someone, the like is sent as an encrypted message (a NIP-59 gift wrap) that only that person can open. A match only appears when both of you liked each other. We do not see who liked whom.'),
+        p('People you passed on are stored on your device only, as are your discovery preferences (age range, who you want to see, maximum distance).'),
+      ],
+    },
+    {
+      title: 'Location',
+      blocks: [
+        p('If you allow it, PEEKHOLE uses your approximate location (coarse location permission) to show people near you. You choose how precisely others see where you are: about 5 km at the finest, 40 km, 150 km, or not at all (worldwide). Your exact position never leaves your phone; only a rounded area (a geohash of your chosen size) is added to your profile.'),
+        p('You can change the precision or stop sharing at any time in your profile.'),
+      ],
+    },
+    {
+      title: 'Camera and your photos',
+      blocks: [
+        p('Photos are taken with the in-app camera. PEEKHOLE does not scan or read your photo gallery in the background. Before a photo is shared, it is re-encoded so that location data (GPS) and other camera metadata are removed.'),
+        ul('Camera: to take the photos you post', 'Approximate location: only if you choose to use distance, see above', 'Internet and network state: to connect to the network and load profiles'),
+      ],
+    },
+    {
+      title: 'Services the app connects to',
+      blocks: [
+        p('PEEKHOLE does not run servers that store your profile, photos or likes. To work, the app connects to services that other parties run:'),
+        ul(
+          'Nostr relays: independent servers that store and pass on profiles, photos and the encrypted likes. They are run by many different people and organisations, and each relay decides for itself what it keeps or removes.',
+          'A media host (a Blossom server operated by Primal, blossom.primal.net): your photo is uploaded there when you post, and your profile links to it.',
+        ),
+        p('Like any server you connect to, these services can see your device’s IP address and your public key. They have their own privacy practices, which we do not control. VAIIYA does not receive or store your photos or messages on its own servers.'),
+        p('PEEKHOLE is a client on the Nostr network: an app for reading and publishing on it, nothing more. We have no influence over the Nostr network itself or over the relays and media hosts that make it up. What we do control is what the app shows: you can report, block and mute in the app, and we can hide accounts for everyone through our blocklist. See our child safety standards and dating safety page for how we handle reports.'),
+      ],
+    },
+    {
+      title: 'Advertising and Premium',
+      blocks: [
+        p('PEEKHOLE is free and shows an occasional ad between profiles, always labelled “Sponsored”. To serve and measure ads, the app uses your device’s advertising identifier (advertising ID). ' + ADS_NOTE),
+        p('Messaging people you have not matched with, and seeing who liked you, are planned as a paid Premium feature. Payments are handled by Google Play; VAIIYA does not receive your payment details.'),
+      ],
+    },
+    {
+      title: 'How deletion works',
+      blocks: [
+        p('To delete your PEEKHOLE data from the app, wipe the key in the app. Once the key is wiped it cannot be recovered. Profiles, photos and likes that were already published to the network may remain on independent servers and media hosts, which VAIIYA does not control. You can also ask us to hide your profile in the app for everyone by writing to vaiiya@googlegroups.com.'),
+      ],
+    },
+    {
+      title: 'Age and safety',
+      blocks: [
+        p('PEEKHOLE is for adults aged 18 and over. Explicit sexual content and nudity are not allowed. You can report, block and mute accounts in the app. Read how we handle reports in our child safety standards and dating safety page, linked below.'),
+      ],
+    },
+  ],
   relays: [
     {
       title: 'Public media and posts',

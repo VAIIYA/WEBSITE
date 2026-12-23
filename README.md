@@ -51,7 +51,7 @@ Built with:
 
 - **X (Twitter)**: [@V4IIYA](https://x.com/V4IIYA)
 - **YouTube**: [@VAIIYA.International](https://www.youtube.com/@VAIIYA.International)
-- **TikTok**: [@vaiiya.corp](https://www.tiktok.com/@vaiiya.corp)
+- **TikTok**: [@vaiiy4](https://www.tiktok.com/@vaiiy4)
 - **GitHub**: [@vaiiya](https://github.com/vaiiya)
 
 ## 📄 License

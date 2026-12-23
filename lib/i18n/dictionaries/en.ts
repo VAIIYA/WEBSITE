@@ -96,7 +96,7 @@ export const en = {
     ctaTitle: 'Want to build something together?',
     ctaText: 'Explore our portfolio or get in touch to see how we can bring your idea to life.',
     contactUs: 'Contact us',
-    follow: 'Follow @VAIIYA_MEDIA',
+    follow: 'Follow @V4IIYA',
   },
   contact: {
     eyebrow: 'Contact',

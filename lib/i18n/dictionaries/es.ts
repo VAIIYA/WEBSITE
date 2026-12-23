@@ -98,7 +98,7 @@ export const es: Dictionary = {
     ctaTitle: '¿Quieres construir algo juntos?',
     ctaText: 'Explora nuestro portafolio o ponte en contacto para ver cómo podemos dar vida a tu idea.',
     contactUs: 'Contáctanos',
-    follow: 'Sigue a @VAIIYA_MEDIA',
+    follow: 'Sigue a @V4IIYA',
   },
   contact: {
     eyebrow: 'Contacto',

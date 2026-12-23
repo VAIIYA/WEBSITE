@@ -46,8 +46,8 @@ export function generateMetadata(): Metadata {
     card: 'summary_large_image',
     title: 'VAIIYA - We. As One.',
     description: t.meta.ogDescription,
-    site: '@VAIIYA_MEDIA',
-    creator: '@VAIIYA_MEDIA',
+    site: '@V4IIYA',
+    creator: '@V4IIYA',
   },
   robots: {
     index: true,

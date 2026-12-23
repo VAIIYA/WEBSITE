@@ -63,7 +63,7 @@ export default function AboutPage() {
         </p>
         <div className="mt-10 flex flex-wrap justify-center gap-3">
           <Link href="/contact" className="btn btn-dark">{t.contactUs}</Link>
-          <a href="https://x.com/VAIIYA_MEDIA" target="_blank" rel="noopener noreferrer" className="btn btn-light">
+          <a href="https://x.com/V4IIYA" target="_blank" rel="noopener noreferrer" className="btn btn-light">
             {t.follow}
           </a>
         </div>

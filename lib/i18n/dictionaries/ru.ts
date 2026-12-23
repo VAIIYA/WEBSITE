@@ -98,7 +98,7 @@ export const ru: Dictionary = {
     ctaTitle: 'Хотите сделать что-то вместе?',
     ctaText: 'Изучите наше портфолио или свяжитесь с нами, чтобы узнать, как мы можем воплотить вашу идею.',
     contactUs: 'Связаться с нами',
-    follow: 'Подписаться на @VAIIYA_MEDIA',
+    follow: 'Подписаться на @V4IIYA',
   },
   contact: {
     eyebrow: 'Контакты',

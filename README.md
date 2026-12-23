@@ -49,7 +49,7 @@ Built with:
 
 ## 🔗 Links
 
-- **X (Twitter)**: [@VAIIYA_MEDIA](https://x.com/VAIIYA_MEDIA)
+- **X (Twitter)**: [@V4IIYA](https://x.com/V4IIYA)
 - **YouTube**: [@VAIIYA.International](https://www.youtube.com/@VAIIYA.International)
 - **TikTok**: [@vaiiya.corp](https://www.tiktok.com/@vaiiya.corp)
 - **GitHub**: [@vaiiya](https://github.com/vaiiya)

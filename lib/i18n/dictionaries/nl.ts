@@ -98,7 +98,7 @@ export const nl: Dictionary = {
     ctaTitle: 'Zin om samen iets te bouwen?',
     ctaText: 'Bekijk ons portfolio of neem contact op om te zien hoe we jouw idee tot leven kunnen brengen.',
     contactUs: 'Neem contact op',
-    follow: 'Volg @VAIIYA_MEDIA',
+    follow: 'Volg @V4IIYA',
   },
   contact: {
     eyebrow: 'Contact',

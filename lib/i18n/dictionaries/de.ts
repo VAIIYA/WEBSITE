@@ -98,7 +98,7 @@ export const de: Dictionary = {
     ctaTitle: 'Lust, gemeinsam etwas zu bauen?',
     ctaText: 'Schau dir unser Portfolio an oder melde dich bei uns, um zu sehen, wie wir deine Idee zum Leben erwecken können.',
     contactUs: 'Kontakt aufnehmen',
-    follow: '@VAIIYA_MEDIA folgen',
+    follow: '@V4IIYA folgen',
   },
   contact: {
     eyebrow: 'Kontakt',

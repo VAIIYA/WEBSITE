@@ -13,6 +13,24 @@ const ADS_NOTE =
 
 /** Title-specific privacy policy sections, keyed by title id. */
 export const privacySections: Record<string, PolicySection[]> = {
+  pocket: [
+    {
+      title: 'Your data',
+      blocks: [
+        p('POCKET has no account and no sign-up. It does not collect or share any data and it does not send anything to us.'),
+        p('Your progress and settings are saved on your device. If Android backup is switched on, your device may include them in your own Google account backup.'),
+        p('The only permission the game uses is vibration.'),
+      ],
+    },
+    {
+      title: 'Advertising and purchases',
+      blocks: [p('POCKET contains no ads and no in-app purchases. Coins in the game are earned by playing and cannot be bought.')],
+    },
+    {
+      title: 'Deleting your data',
+      blocks: [p('Remove your progress at any time by clearing the app’s storage or uninstalling POCKET. Questions: vaiiya@googlegroups.com.')],
+    },
+  ],
   'hamster-ball': [
     {
       title: 'Your data',

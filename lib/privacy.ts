@@ -19,12 +19,12 @@ export const privacySections: Record<string, PolicySection[]> = {
       blocks: [
         p('POCKET has no account and no sign-up. It does not collect or share any data and it does not send anything to us.'),
         p('Your progress and settings are saved on your device. If Android backup is switched on, your device may include them in your own Google account backup.'),
-        p('The only permission the game uses is vibration.'),
+        p('The game itself does not use the internet. It uses vibration, and Google’s billing library adds the permissions for Google Play purchases, internet access and network status.'),
       ],
     },
     {
-      title: 'Advertising and purchases',
-      blocks: [p('POCKET contains no ads and no in-app purchases. Coins in the game are earned by playing and cannot be bought.')],
+      title: 'Purchases and advertising',
+      blocks: [p('POCKET contains no ads. The first 10 games are free; after that the full game is a single one-time purchase. Coins in the game are earned by playing and cannot be bought.'), p('Google Play handles the payment under Google’s own privacy policy. We never see your payment details. The game only checks with Google Play, on your device, whether you bought the full game. Google’s billing library may send technical diagnostics to Google.')],
     },
     {
       title: 'Deleting your data',

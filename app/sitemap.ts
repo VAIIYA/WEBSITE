@@ -20,6 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/cookies',
     ...portfolioApps.map((a) => titlePath(a)),
     ...portfolioApps.map((a) => `${titlePath(a)}/privacy-policy`),
+    '/apps/gainz/privacy-policy',
     '/apps/feedme/child-safety',
     '/apps/relays/child-safety',
   ]

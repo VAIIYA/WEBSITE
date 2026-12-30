@@ -54,10 +54,10 @@ const sections: PolicySection[] = [
     ],
   },
   {
-    title: 'Advertising and Premium',
+    title: 'Advertising and removing ads',
     blocks: [
-      p('GAINZ shows occasional ads between photos, labelled “Sponsored”, through Google AdMob. To serve and measure ads, AdMob uses your device’s advertising identifier and may use your approximate location, derived from your IP address, and diagnostic data. In Europe you are asked for consent first. Your health data, routes and gym pin are never given to AdMob. How to reset or limit the advertising identifier is described in Section 5 of the general VAIIYA privacy policy.'),
-      p('Premium is a monthly subscription that removes ads and includes liking and commenting. Payment is handled by Google Play; we never see your payment details.'),
+      p('GAINZ shows occasional ads between photos, labelled “Sponsored”, through Google AdMob. To serve and measure ads, AdMob uses your device’s advertising identifier and may use your approximate location, derived from your IP address, and diagnostic data. In Europe you are asked for consent first, and you can change your choice later with “Privacy choices” in the app’s settings. Your health data, routes and gym pin are never given to AdMob. How to reset or limit the advertising identifier is described in Section 5 of the general VAIIYA privacy policy.'),
+      p('You can remove the ads with a one-time purchase. Liking and commenting are free. Payment is handled by Google Play; we never see your payment details.'),
     ],
   },
   {

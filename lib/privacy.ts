@@ -13,6 +13,26 @@ const ADS_NOTE =
 
 /** Title-specific privacy policy sections, keyed by title id. */
 export const privacySections: Record<string, PolicySection[]> = {
+  'ink-world': [
+    {
+      title: 'Your data',
+      blocks: [
+        p('INK WORLD does not collect or share any data. There is no account and no sign-up, and the game contains no analytics.'),
+        p('Your progress and coins are saved only on your device. The game asks for no permissions and has no internet access, so it cannot send anything to us or anyone else.'),
+      ],
+    },
+    {
+      title: 'Children',
+      blocks: [
+        p('INK WORLD is made for all ages, including children. It has no ads, no purchases, no chat and no way to share anything. Coins are earned by playing and cannot be bought.'),
+        p('The only link that leaves the game opens this privacy policy in the web browser. It sits behind a question for a grown-up.'),
+      ],
+    },
+    {
+      title: 'Deleting your data',
+      blocks: [p('Remove your progress at any time by clearing the app’s storage or uninstalling INK WORLD. Questions: vaiiya@googlegroups.com.')],
+    },
+  ],
   pocket: [
     {
       title: 'Your data',

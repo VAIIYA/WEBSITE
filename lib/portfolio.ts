@@ -49,7 +49,7 @@ const p = (text: string): DescriptionBlock => ({ t: 'p', text })
 const h = (text: string): DescriptionBlock => ({ t: 'h', text })
 const ul = (...items: string[]): DescriptionBlock => ({ t: 'ul', items })
 
-const BRAND_CASING: Record<string, string> = { FEEDME: 'FeedMe', FLAPMOJI: 'FlapMoji', RELAY: 'RELAY', TAPEDECK: 'TapeDeck', STICKTIC: 'STICKTIC', VOXTAPE: 'VOXTAPE', SUMOJI: 'SUMOJI' }
+const BRAND_CASING: Record<string, string> = { 'INK WORLD': 'INK WORLD', FEEDME: 'FeedMe', FLAPMOJI: 'FlapMoji', RELAY: 'RELAY', TAPEDECK: 'TapeDeck', STICKTIC: 'STICKTIC', VOXTAPE: 'VOXTAPE', SUMOJI: 'SUMOJI' }
 
 /** "EMOJI BLOCKS" -> "Emoji Blocks", with brand casing such as "FeedMe". */
 export function displayName(name: string): string {
@@ -64,6 +64,34 @@ export function displayName(name: string): string {
 export const PLAY_PROFILE_URL = 'https://play.google.com/store/apps/dev?id=7804895561285369781'
 
 export const portfolioApps: PortfolioApp[] = [
+  {
+    id: 'ink-world',
+    name: 'INK WORLD',
+    summary: 'Tidy messy rooms and shops drawn in ink, and bring the color back.',
+    about: [
+      p('Everything in INK WORLD is drawn in black ink. And everything is a mess! Tap the things the baskets ask for, put them away three at a time, and watch the color flow back into the room.'),
+      h('From your room to the city'),
+      p('Start in your own bedroom, tidy the rest of the house, then follow the road past the shops all the way to the city. Every shopkeeper could use some help: the baker, the greengrocer, the butcher, the barber, the toy maker and more.'),
+      ul('12 places, from the kitchen to the pet shop', '36 levels, every one of them can be solved', 'More than 100 things to find, all drawn in ink and color', 'Earn coins and color in the street: a tree, a cat, a fountain, balloons', 'Stuck? Undo a step, ask for a hint or put three things back. Always free'),
+      h('Calm and fair'),
+      ul('No ads and no purchases', 'No timer and no lives', 'Plays without internet', 'No account, and nothing is collected'),
+    ],
+    image: '/games/ink-world/icon.png',
+    featureImage: '/games/ink-world/feature.jpg',
+    gradient: 'from-amber-200 to-sky-300',
+    screenshots: [
+      { src: '/games/ink-world/shot-1.jpg', alt: 'A bedroom that is getting its color back' },
+      { src: '/games/ink-world/shot-2.jpg', alt: 'The map from your house to the city' },
+      { src: '/games/ink-world/shot-3.jpg', alt: 'Helping the greengrocer' },
+      { src: '/games/ink-world/shot-4.jpg', alt: 'A half tidied toy store' },
+      { src: '/games/ink-world/shot-5.jpg', alt: 'The pet shop, all tidy' },
+      { src: '/games/ink-world/shot-6.jpg', alt: 'The city in full color' },
+    ],
+    platforms: ['android'],
+    category: 'game',
+    status: 'in-development',
+    facts: { category: 'Puzzle', ads: false },
+  },
   {
     id: 'pocket',
     name: 'POCKET',

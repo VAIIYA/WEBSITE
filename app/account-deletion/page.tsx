@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
   title: 'Account Deletion',
-  description: 'How to delete your account and data in RELAYS, RELAY and FeedMe by VAIIYA.',
+  description: 'How to delete your account and data in GAINZ, RELAYS, RELAY and FeedMe by VAIIYA.',
 };
 
 const MAIL = 'vaiiya@googlegroups.com';
@@ -14,8 +14,8 @@ export default function AccountDeletion() {
                 <header className="mb-16">
                     <h1 className="font-serif text-[40px] leading-[1.08] sm:text-6xl mb-6 text-ink">Account Deletion</h1>
                     <p className="text-[#5E5D59] text-sm font-medium">
-                        Applies to <span className="text-ink">RELAYS</span>, <span className="text-ink">RELAY</span> and{' '}
-                        <span className="text-ink">FeedMe</span> by VAIIYA. Last updated: <span className="text-ink">November 2026</span>
+                        Applies to <span className="text-ink">GAINZ</span>, <span className="text-ink">RELAYS</span>, <span className="text-ink">RELAY</span> and{' '}
+                        <span className="text-ink">FeedMe</span> by VAIIYA. Last updated: <span className="text-ink">December 2026</span>
                     </p>
                 </header>
 
@@ -32,7 +32,7 @@ export default function AccountDeletion() {
                     <section>
                         <h2 className="font-serif text-3xl text-ink mb-5 pt-8 border-t border-[#D1CFC5]">Delete your account from your device</h2>
                         <ol className="list-decimal pl-6 space-y-2 text-[#3D3D3A] leading-relaxed">
-                            <li>Open the app and choose <strong>Sign Out</strong> from the side menu. This removes the account from the app.</li>
+                            <li>Open the app and choose <strong>Sign Out</strong> from the side menu (in GAINZ: the menu on your own profile). This removes the account from the app.</li>
                             <li>Uninstall the app from your device. This removes all data the app stored locally, including cached content and settings.</li>
                             <li>Delete the backup of your private key (for example in a password manager). Without the key nobody can sign in as that account again.</li>
                         </ol>

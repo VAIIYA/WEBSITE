@@ -46,11 +46,25 @@ const sections: PolicySection[] = [
     ],
   },
   {
+    title: 'Logged sets',
+    blocks: [
+      p('Sets you log yourself (exercise, reps, weight and rest time) are stored on your phone only. They are not sent to us or to anyone else and not used for advertising.'),
+    ],
+  },
+  {
     title: 'The feed and your account',
     blocks: [
       p('Your account is a key that is created and stored on your phone. There is no email-and-password account. “Look around first” creates such a key without asking anything about you.'),
       p('What you publish (your profile, photos, videos, comments and likes) is public. It travels to independent relays and media hosts, run by others, including services operated by Primal. They see your IP address and public key and decide for themselves what they keep. Once published, we cannot delete it from their servers.'),
       p('Camera and microphone are used only to take the photos and videos you post.'),
+    ],
+  },
+  {
+    title: 'Community rules',
+    blocks: [
+      p('The feed is for sport. In GAINZ you may not publish:'),
+      ul('Nudity or sexual content', 'Graphic violence or gore', 'Harassment, hate or threats', 'Illegal content, or content you have no right to share'),
+      p('If you see a post that breaks these rules, you can report it and mute the account in the app, or write to vaiiya@googlegroups.com.'),
     ],
   },
   {

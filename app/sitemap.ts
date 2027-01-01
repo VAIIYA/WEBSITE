@@ -23,6 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     '/apps/gainz/privacy-policy',
     '/apps/feedme/child-safety',
     '/apps/relays/child-safety',
+    '/apps/peekhole/child-safety',
   ]
 
   const staticEntries: MetadataRoute.Sitemap = routes.map((route) => ({

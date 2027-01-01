@@ -13,6 +13,86 @@ const ADS_NOTE =
 
 /** Title-specific privacy policy sections, keyed by title id. */
 export const privacySections: Record<string, PolicySection[]> = {
+  peekhole: [
+    {
+      title: 'What is public',
+      blocks: [
+        p('PEEKHOLE is a dating app built on Nostr, an open network of independent servers called relays. To let other people find you, your dating profile is published there. Anyone can read it, also outside PEEKHOLE.'),
+        ul(
+          'Your name, bio and photos',
+          'Your age, your gender, who you are interested in and what you are looking for. Together these can reveal your sexual orientation',
+          'Your hashtags, and your city if you fill it in',
+          'A rounded area where you are, if you share your location. The finest area is about 5 km wide, and you can make it wider in the app',
+        ),
+        p('Do not put anything in your profile that you do not want to be public.'),
+      ],
+    },
+    {
+      title: 'Likes, matches and messages',
+      blocks: [
+        p('Likes are encrypted. Relays pass them on but cannot see who liked whom; only the person you like can read your like.'),
+        p('The content of your messages is encrypted between you and your match. Which accounts exchange messages, and when, is visible on the network.'),
+        p('Reports you send are published on the network as a report about that account. The list of accounts you block is stored with your account on the network.'),
+      ],
+    },
+    {
+      title: 'Your account',
+      blocks: [
+        p('We do not ask for your email address or phone number. Your account is a private key that is stored on your device. We never receive it. If you lose it, nobody can recover your account.'),
+        p('Your discovery filters, the profiles you passed and your confirmation that you are 18 or older are stored on your device.'),
+      ],
+    },
+    {
+      title: 'Location',
+      blocks: [
+        p('Location is optional and approximate. The app asks for it only when you tap the button to use it, not in the background. Your exact position never leaves your phone.'),
+        p('To show or find a city name, the app sends the text you type, or the centre of your rounded area, to Photon (photon.komoot.io), a search service based on OpenStreetMap.'),
+      ],
+    },
+    {
+      title: 'Photos and camera',
+      blocks: [
+        p('The app only sees the photos you pick or take. Location data and other camera metadata are removed before upload.'),
+        p('Photos are checked for nudity on your own device, both yours and those of others. They are not sent anywhere for this check.'),
+        ul('Camera: to take photos for your profile', 'Microphone: only if you choose to record a video', 'Notifications: to tell you about matches, likes and messages'),
+      ],
+    },
+    {
+      title: 'Services the app connects to',
+      blocks: [
+        p('VAIIYA does not store your profile, photos, likes or messages on its own servers. To work, the app connects to services run by others:'),
+        ul(
+          'Nostr relays, among them relay.primal.net, nos.lol and relay.damus.io: they store and pass on profiles, likes and messages',
+          'Primal (primal.net): a service for profile information and message history, and the default host for your photos',
+          'Other media hosts: photos of other people load directly from the server they chose',
+          'Photon (photon.komoot.io): city search',
+          'Google: ads through AdMob and payments through Google Play',
+          'vaiiya.vercel.app: our list of blocked accounts, which the app downloads',
+        ),
+        p('Like any server you connect to, these services can see your device’s IP address. They have their own privacy practices, which we do not control.'),
+      ],
+    },
+    {
+      title: 'Advertising and purchases',
+      blocks: [
+        p('PEEKHOLE is free and shows occasional ads between profiles, labelled “Ad”. Where the law requires it, the app asks for your consent first. We do not pass your dating profile to AdMob. ' + ADS_NOTE),
+        p('PEEKHOLE Premium removes the ads. It is a subscription through Google Play, which handles the payment. We never see your payment details. You can cancel in Google Play at any time.'),
+      ],
+    },
+    {
+      title: 'Deleting your data',
+      blocks: [
+        p('In the app, open Profile and choose “Delete my dating profile” at the bottom. This empties your dating profile, ends all your matches, wipes the dating data on your device and asks the relays to delete your profile and PEEKHOLE photo posts.'),
+        p('Relays and media hosts are independent. Most honour such a request, but we cannot force them, and copies may remain. The account deletion page explains all steps, and how to ask us for help: vaiiya@googlegroups.com.'),
+      ],
+    },
+    {
+      title: 'Age and safety',
+      blocks: [
+        p('PEEKHOLE is for adults aged 18 and over. You can report, block and unmatch people in the app. Read how we handle reports in our child safety standards.'),
+      ],
+    },
+  ],
   'ink-world': [
     {
       title: 'Your data',

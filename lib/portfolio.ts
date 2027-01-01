@@ -65,6 +65,38 @@ export const PLAY_PROFILE_URL = 'https://play.google.com/store/apps/dev?id=78048
 
 export const portfolioApps: PortfolioApp[] = [
   {
+    id: 'peekhole',
+    name: 'PEEKHOLE',
+    summary: 'Swipe, match and chat. Dating for adults, with private likes. 18+ only.',
+    about: [
+      p('PEEKHOLE is a dating app for adults. Swipe through people nearby, like who you like, and start talking when it is mutual.'),
+      h('Match first, then chat'),
+      p('Nobody can message you out of the blue. A chat only opens when you both liked each other, and either of you can end the match at any time.'),
+      h('What you can do'),
+      ul('Swipe through profiles with several photos', 'Send a Like or a Super Like, or take back a pass', 'Filter by gender, age, distance, hashtags and what people are looking for', 'Chat with your matches, with icebreakers to get started', 'Get an alert for new matches, likes and messages'),
+      h('Private where it counts'),
+      ul('Likes are encrypted: only the person you like can read them', 'Others see a rounded area of about 5 km or wider, never your exact position', 'Location and camera data are removed from your photos', 'No email address or phone number needed: your account is a key that only you hold'),
+      h('Safety'),
+      ul('Adults only, 18 and over', 'Nudity and explicit photos are not allowed; photos are checked on your device', 'Report, block or unmatch anyone from their profile or the chat', 'Delete your dating profile from inside the app'),
+      h('PEEKHOLE Premium'),
+      p('PEEKHOLE is free, with occasional ads between profiles. Premium is an optional monthly subscription: no ads, unlimited likes and rewinds, see who liked you, Priority Likes, 5 Super Likes a day, a monthly Boost, photos in chat, and swiping in another city.'),
+      h('Good to know'),
+      ul('PEEKHOLE is built on Nostr, an open network. Your dating profile and photos are public', 'Message text is encrypted, but the network can see which accounts exchange messages', 'Back up your private key. If you lose it, nobody can recover your account'),
+      p('Questions or feedback? Contact vaiiya@googlegroups.com.'),
+    ],
+    image: '/apps/peekhole/icon.png',
+    featureImage: '/apps/peekhole/feature.png',
+    gradient: 'from-pink-500 to-purple-600',
+    platforms: ['android'],
+    category: 'app',
+    status: 'in-development',
+    facts: { category: 'Dating', ads: true },
+    links: [
+      { label: 'Child safety standards', href: '/apps/peekhole/child-safety' },
+      { label: 'Delete your account', href: '/account-deletion' },
+    ],
+  },
+  {
     id: 'ink-world',
     name: 'INK WORLD',
     summary: 'Tidy messy rooms and shops drawn in ink, and bring the color back.',

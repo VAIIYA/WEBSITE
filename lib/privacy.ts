@@ -97,20 +97,26 @@ export const privacySections: Record<string, PolicySection[]> = {
     {
       title: 'Your data',
       blocks: [
-        p('INK WORLD does not collect or share any data. There is no account and no sign-up, and the game contains no analytics.'),
-        p('Your progress and coins are saved only on your device. The game asks for no permissions and has no internet access, so it cannot send anything to us or anyone else.'),
+        p('INK WORLD has no account, no sign-up and no analytics of its own. We do not receive any data about you.'),
+        p('Your progress and coins, and whether you own the full game, are saved only on your device.'),
+      ],
+    },
+    {
+      title: 'Buying the full game',
+      blocks: [
+        p('The full game is an optional one-time purchase. Google Play handles the payment; we never see your name or card details. To check the purchase the app contains Google Play Billing, which connects to Google Play and may send technical information to Google. Google’s privacy policy applies: https://policies.google.com/privacy.'),
       ],
     },
     {
       title: 'Children',
       blocks: [
-        p('INK WORLD is made for all ages, including children. It has no ads, no purchases, no chat and no way to share anything. Coins are earned by playing and cannot be bought.'),
-        p('The only link that leaves the game opens this privacy policy in the web browser. It sits behind a question for a grown-up.'),
+        p('INK WORLD is made for all ages, including children. It has no ads, no chat and no way to share anything. Coins are earned by playing and cannot be bought.'),
+        p('The purchase and the link to this policy sit behind a question for a grown-up.'),
       ],
     },
     {
       title: 'Deleting your data',
-      blocks: [p('Remove your progress at any time by clearing the app’s storage or uninstalling INK WORLD. Questions: vaiiya@googlegroups.com.')],
+      blocks: [p('Remove your progress at any time by clearing the app’s storage or uninstalling INK WORLD. Your purchase stays with your Google account. Questions: vaiiya@googlegroups.com.')],
     },
   ],
   pocket: [
